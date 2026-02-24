@@ -1,0 +1,22 @@
+/* Optional: Style for replaced GIFs */
+.brain-rot-gif {
+  border: 2px solid #ff69b4 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 10px rgba(255, 105, 180, 0.3) !important;
+  transition: all 0.3s ease !important;
+  animation: brain-rot-glow 2s infinite !important;
+}
+
+@keyframes brain-rot-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+  }
+}
+
+.brain-rot-gif:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.6) !important;
+}

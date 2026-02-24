@@ -1,0 +1,18 @@
+{
+  "name": "reddit-translator-extension",
+  "version": "0.6.9",
+  "description": "Injects brain rot into the DOM.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest",
+    "yeet": "node node_modules/code-context-yeeter/yeetCode.js"
+  },
+  "author": "The Dank Developer",
+  "license": "ISC",
+  "dependencies": {
+    "code-context-yeeter": "github:JoshKoiro/code-context-yeeter",
+    "vite": "^7.3.1",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reddit Translator 3000</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      font-family: 'Courier New', monospace;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 0;
+    }
+
+    .header {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 5px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .toggle-section {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      backdrop-filter: blur(10px);
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .toggle-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .toggle-label {
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.3);
+      transition: 0.3s;
+      border-radius: 26px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #48bb78;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    .stats {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+
+    .stat-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .stat-value {
+      font-weight: bold;
+      color: #48bb78;
+    }
+
+    .footer {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      text-align: center;
+      font-size: 0.75rem;
+      border-top: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .footer a {
+      color: #fff;
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .footer a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .emoji {
+      font-size: 1.2rem;
+    }
+
+    .reload-btn {
+      width: 100%;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      color: white;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .reload-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .reload-btn:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🧠 Reddit Translator 3000</h1>
+    <p class="subtitle">Making the internet dank since 2025</p>
+  </div>
+
+  <div class="content">
+    <div class="toggle-section">
+      <div class="toggle-row">
+        <span class="toggle-label">🔥 Text Translation</span>
+        <label class="switch">
+          <input type="checkbox" id="textToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">🖼️ GIF Replacement</span>
+        <label class="switch">
+          <input type="checkbox" id="gifToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">🎯 Button Values</span>
+        <label class="switch">
+          <input type="checkbox" id="buttonToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span>Words Translated:</span>
+        <span class="stat-value" id="wordCount">0</span>
+      </div>
+      <div class="stat-item">
+        <span>GIFs Replaced:</span>
+        <span class="stat-value" id="gifCount">0</span>
+      </div>
+      <div class="stat-item">
+        <span>Brain Rot Level:</span>
+        <span class="stat-value">💯 MAX</span>
+      </div>
+    </div>
+
+    <button class="reload-btn" id="reloadBtn">
+      ♻️ Refresh Page
+    </button>
+  </div>
+
+  <div class="footer">
+    <p>Made with 💀 and Reddit energy</p>
+    <p><a href="https://github.com/yourusername/reddit-translator" target="_blank">GitHub</a> • v1.0.0</p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

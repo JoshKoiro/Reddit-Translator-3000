@@ -1,0 +1,12 @@
+/* Styling for replaced GIF images */
+.brain-rot-gif {
+  border: 2px solid #ff69b4;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+  transition: all 0.3s ease;
+}
+
+.brain-rot-gif:hover {
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+  transform: scale(1.05);
+}
